@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Inicial</title>
+
+    <style>
+        body{
+            background-color: rgb(243, 170, 170);
+        }
+
+        h1{
+            text-align: center;
+            color: rgb(3, 3, 3);
+            font-style: arial;
+            font-size: 50px;
+        }
+
+        h1:hover{
+            color:  rgb(223, 229, 230);
+        }
+
+       h2{
+            font-style: arial;
+       }
+
+        p{
+            font-size: 20px;
+            font-style: arial;
+        }
+
+        div{
+            background-color: rgb(235, 214, 214);
+            padding: 10px;
+            margin: 10px;
+            border-style: double;
+            border-radius: 20px;
+            border-bottom: 5px solid rgb(0, 0, 0);
+            transition: 0.3s;
+        }
+
+        div:hover{
+            background-color: rgb(245, 214, 193);  
+            box-shadow: 0 5px 6px rgb(192, 147, 185);
+        }
+
+        a{
+            text-decoration: none;
+            color: black;
+        }
+
+        /* ── Transição de página ── */
+        body {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        body.fade-out {
+            animation: fadeOut 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to   { opacity: 0; transform: translateY(-20px); }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Bem-vindo</h1>
+    <div>
+        <h2>Sobre mim</h2>
+        <p>Apenas estudante e escrava de casa.</p>
+    </div>
+    <div>
+        <h2>Hobbies</h2>
+        <p>Gosto de ler,praticar esportes e jogar jogos de tiro, ação e terror.</p>
+    </div>
+
+    <a href="./atividades/portalnoticias.html">
+        <div>
+            <h2>1°Atividade: Portal Notícias</h2>
+            <p>Atividade para desenvolver um portal de notícias</p>
+        </div>
+    </a>
+
+    <a href="./atividades/aulaimagem.html">
+        <div>
+            <h2>2°Atividade: Imagens e Tabelas</h2>
+            <p>Atividade para inserir imagens e tabelas</p>
+        </div>
+    </a>
+
+    <a href="./atividades/catalogoprodutos.html">
+        <div>
+            <h2>3°Atividade: Produtos</h2>
+            <p>Atividade tabela produtos</p>
+        </div>
+    </a>
+
+    <a href="./atividades/formulario.html">
+        <div>
+            <h2>4°Formulários em HTML</h2>
+            <p>Senha,Botão e Texto</p>
+        </div>
+    </a>
+
+    <a href="./atividades/integracao.html">
+        <div>
+            <h2>5°Atividade Integração JavaScript</h2>
+            <p>Atividade para integrar JavaScript com HTML</p>
+        </div>
+    </a>
+
+    <!-- Script de transição de saída (não altera nenhum código acima) -->
+    <script>
+        document.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                var href = this.getAttribute('href');
+                if (href && !href.startsWith('#') && !href.startsWith('http')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(function() { window.location.href = href; }, 400);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

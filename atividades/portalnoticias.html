@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Notícias</title>
+
+    <style>
+    body{
+    background-color: #f2deff;
+    }
+
+    h1{
+    background-color: #6ab1d1;
+    padding: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    border-radius: 8px;
+    color: #fff;
+    }
+
+    h1:hover{
+    background-color: #8ff7e0;
+    box-shadow: 0 5px 6px #000000;
+    color: #0c080f;
+    transition: 0.5s;
+    }
+
+    h2{
+    font-style: unset;
+    color: #000000;
+    }
+
+    div{
+    border-radius: 8px;
+    margin-left: 5px;
+    margin-right: 5px;
+    }
+
+    div:hover{
+    background-color: #cdece7;
+    box-shadow: 0 5px 6px #000000;
+    transition: 0.5s;
+    }
+
+    p{
+    font-size: 20px;
+    font-style: arial;
+    color: #000000;
+    text-align: justify;
+    }
+
+    .noticiapricipal{
+    background-color: #84ebdd;
+    padding: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    }
+
+    .noticias-secundarias{
+    display: flex;
+    gap: 20px;
+    margin-top: 18px;
+    background-color: #aed6db;
+    }
+
+    /* ── Transição de página ── */
+    body {
+        animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    body.fade-out {
+        animation: fadeOut 0.4s ease-out forwards;
+    }
+
+    @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0); }
+        to   { opacity: 0; transform: translateY(-20px); }
+    }
+
+    .btn-voltar {
+        display: inline-block;
+        margin: 15px 5px;
+        padding: 8px 18px;
+        background-color: #6ab1d1;
+        color: #fff;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-voltar:hover {
+        background-color: #8ff7e0;
+        color: #0c080f;
+    }
+    </style>
+</head>
+
+<body>
+
+<a class="btn-voltar" href="../index.html">&#8592; Voltar</a>
+
+<h1>Notícias de cair o Queixo</h1>
+
+<section>
+    <div class="noticiapricipal">
+        <h2>
+            Mata fechada, serras e céu limpo: o que há por trás dos relatos de OVNIs
+
+        </h2>
+        <p>
+           Nos últimos dias, o influenciador Mayk Leão viralizou após afirmar ter visto objetos luminosos sobre uma área rural em Campo Largo. Pouco depois, uma moradora da Chapada dos Veadeiros também publicou vídeos mostrando luzes em meio às montanhas da região.
+        </p>
+    </div>
+</section>
+
+<div class="noticias-secundarias">
+
+    <div>
+        <h2>O que mostram os documentos secretos sobre OVNIs divulgados pelo governo Trump</h2>
+        <p>
+        A liberação do material foi determinada pelo presidente Donald Trump e faz parte de um processo de desclassificação de documentos sobre os chamados "fenômenos anômalos não identificados" (UAPs, na sigla em inglês), nome usado oficialmente pelo Pentágono para se referir a ocorrências aéreas sem explicação conclusiva.
+        </p>
+    </div>
+
+    <div>
+        <h2>Onça no Cidade Jardim? Foto que circula nas redes sociais gera dúvidas e repercussão em Parauapebas</h2>
+        <p>
+           Uma imagem que começou a circular nas redes sociais desde a última terça-feira (2) tem despertado curiosidade, preocupação e debates entre moradores de Parauapebas. A fotografia mostraria uma suposta onça-pintada em uma área verde localizada nas proximidades do Bairro Cidade Jardim, um dos mais populosos da cidade
+        </p>
+    </div>
+
+</div>
+
+    <!-- Script de transição de saída (não altera nenhum código acima) -->
+    <script>
+        document.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                var href = this.getAttribute('href');
+                if (href && !href.startsWith('#') && !href.startsWith('http')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(function() { window.location.href = href; }, 400);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

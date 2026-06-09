@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* ── Transição de página ── */
+        body {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        body.fade-out {
+            animation: fadeOut 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to   { opacity: 0; transform: translateY(-20px); }
+        }
+
+        .btn-voltar {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 8px 18px;
+            background-color: #555;
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-voltar:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <a class="btn-voltar" href="../index.html">&#8592; Voltar</a>
+
+    <h1>AULA ANÁLISE E PROGRAMAÇÃO</h1>
+
+    <table border="1">
+        <tr>
+            <th>RMA</th>
+            <th>X</th>
+            <th>BAY</th>
+        </tr>
+
+        <tr>
+            <td>0</td>
+            <th>-</th>
+            <td>9</td>
+        </tr>
+
+        
+    </table>
+
+    <img alt="faca" width="500" height="500">
+    <a href="https://www.shutterstock.com/pt/image-photo/blood-knife-632401535" target="_blank">OLHE</a>
+
+    <!-- Script de transição de saída (não altera nenhum código acima) -->
+    <script>
+        document.querySelectorAll('a:not([target="_blank"])').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                var href = this.getAttribute('href');
+                if (href && !href.startsWith('#') && !href.startsWith('http')) {
+                    e.preventDefault();
+                    document.body.classList.add('fade-out');
+                    setTimeout(function() { window.location.href = href; }, 400);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
